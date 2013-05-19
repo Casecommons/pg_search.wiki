@@ -1,1 +1,1 @@
-There's not much to see on the wiki, unless you need help with [[Installing Postgres Contrib Modules]].  For everything else, see the [Readme](https://github.com/Casecommons/pg_search/blob/master/README.rdoc).
+There's not much to see on the wiki, unless you need help with [[Building indexes]] or [[Installing Postgres Contrib Modules]].  For everything else, see the [Readme](https://github.com/Casecommons/pg_search/blob/master/README.rdoc).
