@@ -4,15 +4,15 @@ Essentially you look in a SQL statement for the operator (% or @@) and grab the 
 
 Then you do something like this:
 
-````sql
+```sql
 CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]));
-````
+```
 
 or (for trigram only)
 
-````sql
+```sql
 CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) pg_trgm_ops);
-````
+```
 
 Trigram seems to underperform the other types.
 
