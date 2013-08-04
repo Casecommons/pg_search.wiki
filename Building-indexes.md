@@ -19,3 +19,19 @@ Trigram seems to underperform the other types.
 You can also use a trigger to automatically populate a column of type tsvector with the [expression] from above, and then use the :tsvector_column option in pg_search to tell it to use that column instead. Then you'd make a very similar index as the above but put the column in instead of [expression]
 
 You'll need enough columns in your table for EXPLAIN ANALYZE to show up using the index, and the index is brittle on the expression, so if you change the pg_search configuration, you'll have to change the index.
+
+### With ActiveRecord and/or Rails
+
+As of ActiveRecord 4.0, you can add indexes and specify the "type" of index:
+
+```ruby
+add_index(:posts, :tsv_body, using: 'gin')
+```
+
+For the triggers, you can use [hair_trigger](https://github.com/jenseng/hair_trigger) to add database triggers via your migrations:
+
+```ruby
+create_trigger(compatibility: 1).on(:posts).before(:insert, :update) do
+  "tsvector_update_trigger(tsv_body, 'pg_catalog.english', body);"
+end
+```
