@@ -1,3 +1,9 @@
+Designing indexes for full-text search queries in PostgreSQL is a delicate art. Here are some tips to help guide developers to find an index definition that works for their application.
+
+Please update this page with any new tips or tricks you might discover.
+
+## Using SQL
+
 You must use GIN or GIST indexes for full text search.
 
 Essentially you look in a SQL statement for the operator (% or @@) and grab the operand that isn't the query.
@@ -20,7 +26,7 @@ You can also use a trigger to automatically populate a column of type tsvector w
 
 You'll need enough columns in your table for EXPLAIN ANALYZE to show up using the index, and the index is brittle on the expression, so if you change the pg_search configuration, you'll have to change the index.
 
-### With ActiveRecord and/or Rails
+## With ActiveRecord and/or Rails
 
 As of ActiveRecord 4.0, you can add indexes and specify the "type" of index:
 
