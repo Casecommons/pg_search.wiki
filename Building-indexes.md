@@ -38,6 +38,6 @@ For the triggers, you can use [hair_trigger](https://github.com/jenseng/hair_tri
 
 ```ruby
 create_trigger(compatibility: 1).on(:posts).before(:insert, :update) do
-  "tsvector_update_trigger(tsv_body, 'pg_catalog.english', body);"
+  "new.tsv := tsvector_update_trigger(tsv_body, 'pg_catalog.english', body);"
 end
 ```
