@@ -41,3 +41,5 @@ create_trigger(compatibility: 1).on(:posts).before(:insert, :update) do
   "new.tsv := tsvector_update_trigger(tsv_body, 'pg_catalog.english', body);"
 end
 ```
+
+To update `tsv_body` column for existing records, you can simply run `Post.find_each(&:touch)`.
