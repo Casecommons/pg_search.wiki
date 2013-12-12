@@ -42,4 +42,18 @@ create_trigger(compatibility: 1).on(:posts).before(:insert, :update) do
 end
 ```
 
+You can also execute plain SQL for adding trigger function in your migration code:
+
+```ruby
+say_with_time("Adding trigger function on posts for updating tsv_body column") do
+
+sql = <<MIGRATION
+  CREATE TRIGGER tsvectorupdate BEFORE INSERT OR UPDATE
+  ON posts FOR EACH ROW EXECUTE PROCEDURE
+  tsvector_update_trigger(tsv_body, 'pg_catalog.simple', body);
+MIGRATION
+
+  execute(sql)
+end
+```
 To update `tsv_body` column for existing records, you can simply run `Post.find_each(&:touch)`.
