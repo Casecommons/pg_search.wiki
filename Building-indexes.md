@@ -28,7 +28,13 @@ You'll need enough rows in your table for EXPLAIN ANALYZE to show up using the i
 
 ## With ActiveRecord and/or Rails
 
-As of ActiveRecord 4.0, you can add indexes and specify the "type" of index:
+Begin by making sure you have a tsvector column in your table:
+
+```ruby
+add_column :posts, :tsv_body, :tsvector
+```
+
+Add an index on the tsv_body column. As of ActiveRecord 4.0, you can add indexes and specify the "type" of index easily:
 
 ```ruby
 add_index(:posts, :tsv_body, using: 'gin')
@@ -38,7 +44,7 @@ For the triggers, you can use [hair_trigger](https://github.com/jenseng/hair_tri
 
 ```ruby
 create_trigger(compatibility: 1).on(:posts).before(:insert, :update) do
-  "new.tsv := tsvector_update_trigger(tsv_body, 'pg_catalog.english', body);"
+  "new.tsv_body := to_tsvector('pg_catalog.english', coalesce(new.body,''));"
 end
 ```
 
@@ -56,4 +62,5 @@ MIGRATION
   execute(sql)
 end
 ```
+
 To update `tsv_body` column for existing records, you can simply run `Post.find_each(&:touch)`.
