@@ -20,8 +20,17 @@ If this fails, then you will need to install the contrib packages through whiche
 
 Note that the contrib packages need to be present on the server running the database, which might be different than the server running the application. Heroku supports a few contrib packages, but I don't know the details on how to set them up there.
 
-You will need to run them for each environment, and you will also want to change the schema format in your config/application.rb file (as explained in the [migrations guide](http://guides.rubyonrails.org/migrations.html#types-of-schema-dumps)):
+You will need to run them for each environment.
+
+If you're using Rails 3.1 and lower, you'll need to change the schema format in your config/application.rb file (as explained in the [migrations guide](http://guides.rubyonrails.org/migrations.html#types-of-schema-dumps)):
 
 ````ruby
 config.active_record.schema_format = :sql
+````
+
+For Rails 4 and higher, this is not required as the following will be added to the schema.rb automatically:
+````ruby
+# These are extensions that must be enabled in order to support this database
+enable_extension "plpgsql"
+enable_extension "pg_trgm"
 ````
