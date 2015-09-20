@@ -3,4 +3,4 @@
 * [[Building indexes]]
 * [[Installing Postgres Contrib Modules]]
 
-For everything else, see the [Readme](https://github.com/Casecommons/pg_search/blob/master/README.rdoc).
+For everything else, see the [Readme](https://github.com/Casecommons/pg_search/blob/master/README.md).
