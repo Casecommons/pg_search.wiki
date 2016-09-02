@@ -13,25 +13,25 @@ end
 Then in your searchable model, provide a custom ```rebuild_pg_search_document```
 
 ```ruby
-class Widget < ActiveRecord::Base                                                                                                                                                                           
-  include PgSearch                                                                                                                                                                                          
+class Widget < ActiveRecord::Base
+  include PgSearch
   multisearchable against: [ :name, :description ]
-                                                                                                                                                                                                            
-  belongs_to :customer 
-                                                                                                                                                                                                            
-  def self.rebuild_pg_search_documents                                                                                                                                                                      
-    connection.execute <<-SQL                                                                                                                                                                               
-     INSERT INTO pg_search_documents (customer_id, searchable_type, searchable_id, content, created_at, updated_at)                                                                                         
-       SELECT widgets.customer_id as customer_id,                                                                                                                                                           
-              'Widget' AS searchable_type,                                                                                                                                                                  
-              widgets.id AS searchable_id,                                                                                                                                                                  
-              (widget.name || ' ' || widget.description) AS content,                                                                                                                                        
-              now() AS created_at,                                                                                                                                                                          
-              now() AS updated_at                                                                                                                                                                           
-       FROM widgets                                                                                                                                                                                         
-    SQL                                                                                                                                                                                                     
-  end                                                                                                                                                                                                       
-end   
+
+  belongs_to :customer
+
+  def self.rebuild_pg_search_documents
+    connection.execute <<-SQL
+     INSERT INTO pg_search_documents (customer_id, searchable_type, searchable_id, content, created_at, updated_at)
+       SELECT widgets.customer_id as customer_id,
+              'Widget' AS searchable_type,
+              widgets.id AS searchable_id,
+              (widget.name || ' ' || widget.description) AS content,
+              now() AS created_at,
+              now() AS updated_at
+       FROM widgets
+    SQL
+  end
+end
 ```
 
 Then you can easily filter our the relevant results for a given customer:
