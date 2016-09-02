@@ -5,7 +5,7 @@ An alternative approach is to extend the ```PgSearch::Document``` model to have 
 ```ruby
 class AddCustomerIdToPgSearchDocuments < ActiveRecord::Migration
   def change
-    add_column :pg_search_documents, :customer_id, index: true
+    add_column :pg_search_documents, :customer_id, :integer, index: true
   end
 end
 ```
