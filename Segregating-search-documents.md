@@ -24,7 +24,14 @@ class Widget < ActiveRecord::Base
 
   def self.rebuild_pg_search_documents
     connection.execute <<-SQL
-     INSERT INTO pg_search_documents (customer_id, searchable_type, searchable_id, content, created_at, updated_at)
+     INSERT INTO pg_search_documents (
+         customer_id,
+         searchable_type,
+         searchable_id,
+         content,
+         created_at,
+         updated_at
+       )
        SELECT widgets.customer_id as customer_id,
               'Widget' AS searchable_type,
               widgets.id AS searchable_id,
