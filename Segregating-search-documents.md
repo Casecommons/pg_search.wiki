@@ -15,7 +15,10 @@ Then in your searchable model, provide a custom ```rebuild_pg_search_document```
 ```ruby
 class Widget < ActiveRecord::Base
   include PgSearch
-  multisearchable against: [ :name, :description ]
+  multisearchable against: [ :name, :description ], 
+                  additional_attributes: lambda { |o|
+                    { customer_id: widget.customer_id }
+                  },
 
   belongs_to :customer
 
