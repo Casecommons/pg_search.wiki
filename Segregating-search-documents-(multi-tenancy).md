@@ -1,6 +1,6 @@
 In a scenario where your application data may be segregated for different customers, you will want to retrieve your search results only for certain customers.  This is quite straightforward when you are using search scopes on a specific model, but in a multi-search scenario with many different models, this can require some pretty complex join statements.
 
-An alternative approach is to extend the PgSearch::Document model to have an additional field that captures this information.
+An alternative approach is to extend the ```PgSearch::Document``` model to have an additional field that captures this information.
 
 ```ruby
 class AddCustomerIdToPgSearchDocuments < ActiveRecord::Migration
