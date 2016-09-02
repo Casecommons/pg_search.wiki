@@ -65,5 +65,5 @@ end
 Then:
 
 ```ruby
-Customer.find(5).multisearch('MyWidget')
+customer.multisearch('MyWidget')
 ```
