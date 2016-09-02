@@ -15,9 +15,9 @@ Then in your searchable model, provide a custom ```rebuild_pg_search_document```
 ```ruby
 class Widget < ActiveRecord::Base                                                                                                                                                                           
   include PgSearch                                                                                                                                                                                          
-  multisearchable                                                                                                                                                                                           
+  multisearchable against: [ :name, :description ]
                                                                                                                                                                                                             
-  belongs_to :customer                                                                                                                                                                                      
+  belongs_to :customer 
                                                                                                                                                                                                             
   def self.rebuild_pg_search_documents                                                                                                                                                                      
     connection.execute <<-SQL                                                                                                                                                                               
