@@ -10,7 +10,7 @@ class AddCustomerIdToPgSearchDocuments < ActiveRecord::Migration
 end
 ```
 
-Then in your searchable model, provide a custom ```rebuild_pg_search_documents```
+Then in your searchable model, provide a ```additional_attributes``` to ```multisearchable```.  Then create a custom ```rebuild_pg_search_documents``` for bulk loading your full dataset (if you do not provide the raw SQL for this, your re-index may be significantly slower).
 
 ```ruby
 class Widget < ActiveRecord::Base
