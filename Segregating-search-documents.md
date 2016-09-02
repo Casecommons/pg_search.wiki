@@ -43,12 +43,12 @@ PgSearch.multisearch('MyWidget').where(customer_id: 5)
 Or add a method to ```Customer``` for convenience:
 
 ```ruby
-class Customer < ActiveRecord::Base                                                                                                                                                                         
-  has_many :widgets                                                                                                                                                                                         
-                                                                                                                                                                                                            
-  def multisearch(*args)                                                                                                                                                                               
-    PgSearch.multisearch(*args).where(customer_id: self.id)                                                                                                                                                       
-  end                                                                                                                                                                                                       
+class Customer < ActiveRecord::Base
+  has_many :widgets
+
+  def multisearch(*args)
+    PgSearch.multisearch(*args).where(customer_id: self.id)
+  end
 end
 ```
 
