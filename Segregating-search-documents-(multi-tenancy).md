@@ -10,7 +10,7 @@ class AddCustomerIdToPgSearchDocuments < ActiveRecord::Migration
 end
 ```
 
-Then in your searchable model, provide a custom ```rebuild_pg_search_document```
+Then in your searchable model, provide a custom ```rebuild_pg_search_documents```
 
 ```ruby
 class Widget < ActiveRecord::Base
