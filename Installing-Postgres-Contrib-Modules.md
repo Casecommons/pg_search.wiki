@@ -1,6 +1,7 @@
 ### Hey, the Readme says I need PostgreSQL contrib packages for certain features.  How do I install those?
 
 Essentially the answer (for PostgreSQL 9.1 and up) is that you will need to run these SQL statements against the Rails database. Probably the easiest way to do this is to write a migration using the execute method.
+*Postgresql user of your rails app should be superuser to create these extensions*
 
 ````ruby
 class InstallSomeContribPackages < ActiveRecord::Migration
