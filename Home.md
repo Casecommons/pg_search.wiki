@@ -1,7 +1,7 @@
 # pg_search wiki
 
 * [[Building indexes]]
-* [[Installing Postgres Extensions]]
+* [[Installing PostgreSQL Extensions]]
 * [[Segregating search documents (multi-tenancy)]]
 * [[Working with the paranoia gem (soft delete)]]
 
