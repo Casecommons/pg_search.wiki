@@ -1,0 +1,1 @@
+Moved, see [Installing PostgreSQL Extensions](https://github.com/Casecommons/pg_search/wiki/Installing-PostgreSQL-Extensions).
