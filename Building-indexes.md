@@ -63,4 +63,4 @@ MIGRATION
 end
 ```
 
-To update `tsv_body` column for existing records, you can simply run `Post.find_each(&:touch)`.
+To update `tsv_body` column for existing records, you can simply run `Post.find_each(&:touch)`, or `execute("UPDATE posts SET id = id")`. The latter will be faster since it won't load each post into memory as a Ruby object.
