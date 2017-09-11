@@ -63,4 +63,24 @@ MIGRATION
 end
 ```
 
-To update `tsv_body` column for existing records, you can simply run `Post.find_each(&:touch)`, or `execute("UPDATE posts SET id = id")`. The latter will be faster since it won't load each post into memory as a Ruby object.
+To update `tsv_body` column for existing records, you can simply run 
+
+```ruby
+Post.find_each(&:touch)
+```
+or
+```ruby
+execute("UPDATE posts SET id = id")
+```
+
+The latter will be faster since it won't load each post into memory as a Ruby object.
+
+Don't forget to add the column to your pg_search specification:
+
+```ruby
+    using: {
+      tsearch: {
+        tsvector_column: "tsv_body"
+      }
+    }
+```
