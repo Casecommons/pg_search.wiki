@@ -85,4 +85,4 @@ Don't forget to add the column to your pg_search specification, or the DB won't 
     }
 ```
 
-To ensure the DB is using your index, copy the search's `SELECT` query from your development log and run an `EXPLAIN` (or use Rails` `explain` function if you prefer). Look for a bitmap scan on your tsv index. If your index doesn't appear in the `EXPLAIN` output, it's not being used.
+To ensure the DB is using your index, copy the search's `SELECT` query from your development log and run an `EXPLAIN` (or use Rails' `explain` function if you prefer). Look for a bitmap scan on your tsv index. If your index doesn't appear in the `EXPLAIN` output, it's not being used.
