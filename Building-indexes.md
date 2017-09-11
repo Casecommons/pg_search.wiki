@@ -75,7 +75,7 @@ execute("UPDATE posts SET id = id")
 
 The latter will be faster since it won't load each post into memory as a Ruby object.
 
-Don't forget to add the column to your pg_search specification:
+Don't forget to add the column to your pg_search specification, or the DB won't use your index.
 
 ```ruby
     using: {
@@ -84,3 +84,5 @@ Don't forget to add the column to your pg_search specification:
       }
     }
 ```
+
+To ensure the DB is using your index, copy the search's `SELECT` query from your development log and run an `EXPLAIN` (or use Rails` `explain` function if you prefer). Look for a bitmap scan on your tsv index. If your index doesn't appear in the `EXPLAIN` output, it's not being used.
