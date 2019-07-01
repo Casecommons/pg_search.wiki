@@ -53,7 +53,7 @@ You can also execute plain SQL for adding trigger function in your migration cod
 ```ruby
 say_with_time("Adding trigger function on posts for updating tsv_body column") do
 
-sql = <<MIGRATION
+sql = <<-MIGRATION
   CREATE TRIGGER tsvectorupdate BEFORE INSERT OR UPDATE
   ON posts FOR EACH ROW EXECUTE PROCEDURE
   tsvector_update_trigger(tsv_body, 'pg_catalog.simple', body);
