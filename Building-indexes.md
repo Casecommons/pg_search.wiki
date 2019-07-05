@@ -14,13 +14,22 @@ Then you do something like this:
 CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]));
 ```
 
-or (for trigram only)
+or (for trigram only) (Trigram seems to underperform the other types).
 
 ```sql
 CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) pg_trgm_ops);
 ```
 
-Trigram seems to underperform the other types.
+For apps using `multisearchable` and a `pg_search_documents` table, the index migration would look something like this:
+
+```rb
+# IMPORTANT you must substitute in the correct to_tsvector expression - check your SQL logs:
+add_index :pg_search_documents, YOUR_EXPRESSION_HERE, using: :gin, name: "index_pg_search_documents_on_content"
+
+# For example:
+# add_index :pg_search_documents, %[to_tsvector('simple', coalesce("pg_search_documents"."content"::text, ''))], using: :gin, name: "index_pg_search_documents_on_content"
+```
+
 
 ## Option 2: Adding a dedicated tsv column and trigger
 
