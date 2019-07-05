@@ -23,7 +23,8 @@ CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) pg_trgm_o
 For apps using `multisearchable` and a `pg_search_documents` table, the index migration would look something like this:
 
 ```rb
-# IMPORTANT you must substitute in the correct to_tsvector expression - check your SQL logs:
+# IMPORTANT you must substitute in the correct to_tsvector
+# expression. Look for "to_tsvector" in your your SQL query logs:
 add_index :pg_search_documents, YOUR_EXPRESSION_HERE, using: :gin, name: "index_pg_search_documents_on_content"
 
 # For example:
