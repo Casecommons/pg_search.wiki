@@ -2,7 +2,7 @@ Designing indexes for full-text search queries in PostgreSQL is a delicate art. 
 
 Please update this page with any new tips or tricks you might discover.
 
-## Using SQL
+## Option 1: Using a dedicated index
 
 You must use GIN or GIST indexes for full text search.
 
@@ -22,11 +22,11 @@ CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) pg_trgm_o
 
 Trigram seems to underperform the other types.
 
-You can also use a trigger to automatically populate a column of type tsvector with the [expression] from above, and then use the :tsvector_column option in pg_search to tell it to use that column instead. Then you'd make a very similar index as the above but put the column in instead of [expression]
+## Option 2: Adding a dedicated tsv column and trigger
+
+*Alternatively*, you can use a trigger to automatically populate a column of type tsvector with the [expression] from above, and then use the :tsvector_column option in pg_search to tell it to use that column instead. Then you'd make a very similar index as the above (option 1) but put the column in instead of [expression]
 
 You'll need enough rows in your table for EXPLAIN ANALYZE to show up using the index, and the index is brittle on the expression, so if you change the pg_search configuration, you'll have to change the index.
-
-## With ActiveRecord and/or Rails
 
 Begin by making sure you have a tsvector column in your table:
 
