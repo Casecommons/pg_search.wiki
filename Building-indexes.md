@@ -4,7 +4,7 @@ Please update this page with any new tips or tricks you might discover.
 
 ## Option 1: Using a dedicated index
 
-You must use GIN or GIST indexes for full text search.
+You must use GIN or GIST indexes for full text search
 
 Essentially you look in a SQL statement for the operator (% or @@) and grab the operand that isn't the query.
 
@@ -27,8 +27,13 @@ For apps using `multisearchable` and a `pg_search_documents` table, the index mi
 # expression. Look for "to_tsvector" in your your SQL query logs:
 add_index :pg_search_documents, YOUR_EXPRESSION_HERE, using: :gin, name: "index_pg_search_documents_on_content"
 
-# For example:
+# For example for a tsvector column
 # add_index :pg_search_documents, %[to_tsvector('simple', coalesce("pg_search_documents"."content"::text, ''))], using: :gin, name: "index_pg_search_documents_on_content"
+
+# For example for a content column where you are `using: :trigram`
+execute <<~SQL
+  CREATE INDEX pg_search_documents_on_content ON pg_search_documents USING gin(coalesce(content, ''::text) gin_trgm_ops)
+SQL
 ```
 
 
