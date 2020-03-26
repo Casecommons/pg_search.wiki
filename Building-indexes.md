@@ -36,6 +36,9 @@ execute <<~SQL
 SQL
 ```
 
+**Note:** not sure about `multisearchable`, but for `pg_search_documents`, if you’re setting it `against` multiple fields, you need to create a _multicolumn index_ that includes all those fields.
+
+
 
 ## Option 2: Adding a dedicated tsv column and trigger
 
