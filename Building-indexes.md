@@ -17,7 +17,7 @@ CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]));
 or (for trigram only) (Trigram seems to underperform the other types).
 
 ```sql
-CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) pg_trgm_ops);
+CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) gist_trgm_ops);
 ```
 
 For apps using `multisearchable` and a `pg_search_documents` table, the index migration would look something like this:
