@@ -38,7 +38,33 @@ SQL
 
 **Note:** not sure about `multisearchable`, but for `pg_search_documents`, if you’re setting it `against` multiple fields, you need to create a _multicolumn index_ that includes all those fields.
 
+# How to create a model scope and use multisearch index 
 
+First, you add the index like this:
+
+```
+add_index :pg_search_documents, %[to_tsvector('simple', coalesce("pg_search_documents"."content"::text, ''))], using: :gin, name: "index_pg_search_documents_on_content"
+```
+Second, you change your model to multisearch and add the scope:
+
+```
+class User < ApplicationRecord
+  multisearchable(
+    against: [:name]
+  )
+  
+  scope :full_text_search_for, -> (term) do
+    joins(:pg_search_document).merge(
+      PgSearch.multisearch(term).where(searchable_type: klass.to_s)
+    )
+  end
+end
+``` 
+
+Then, you can use the scope and the index:
+```
+User.full_text_search_for('term')
+```
 
 ## Option 2: Adding a dedicated tsv column and trigger
 
