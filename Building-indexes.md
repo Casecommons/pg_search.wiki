@@ -36,7 +36,7 @@ execute <<~SQL
 SQL
 ```
 
-**Note:** not sure about `multisearchable`, but for `pg_search_documents`, if you’re setting it `against` multiple fields, you need to create a _multicolumn index_ that includes all those fields.
+**Note:** not sure about `multisearchable`, but for `pg_search_documents`, if you’re setting it `against` multiple fields, you need to create a _multicolumn index_ that includes all those fields. [This blog post](http://code.jjb.cc/how-to-create-a-multi-column-full-text-search-index-in-postgres) describes one approach to this.
 
 # How to create a model scope and use multisearch index 
 
