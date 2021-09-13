@@ -22,7 +22,7 @@ CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) gist_trgm
 
 For apps using `multisearchable` and a `pg_search_documents` table, the index migration would look something like this:
 
-```rb
+```ruby
 # IMPORTANT you must substitute in the correct to_tsvector
 # expression. Look for "to_tsvector" in your your SQL query logs:
 add_index :pg_search_documents, YOUR_EXPRESSION_HERE, using: :gin, name: "index_pg_search_documents_on_content"
@@ -42,12 +42,13 @@ SQL
 
 First, you add the index like this:
 
-```
+```ruby
 add_index :pg_search_documents, %[to_tsvector('simple', coalesce("pg_search_documents"."content"::text, ''))], using: :gin, name: "index_pg_search_documents_on_content"
 ```
+
 Second, you change your model to multisearch and add the scope:
 
-```
+```ruby
 class User < ApplicationRecord
   multisearchable(
     against: [:name]
@@ -62,7 +63,8 @@ end
 ``` 
 
 Then, you can use the scope and the index:
-```
+
+```ruby
 User.full_text_search_for('term')
 ```
 
@@ -112,7 +114,9 @@ To update `tsv_body` column for existing records, you can simply run
 ```ruby
 Post.find_each(&:touch)
 ```
+
 or
+
 ```ruby
 execute("UPDATE posts SET id = id")
 ```
