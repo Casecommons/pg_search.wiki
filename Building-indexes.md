@@ -43,7 +43,11 @@ pg_search_scope :search_full_text,
 then your index will end up being something like this:
 
 ```sql
-CREATE INDEX "ts_vector_index_on_pages" ON "pages" USING gin ((setweight(to_tsvector('english', coalesce("pages"."name"::text, '')), 'A') || setweight(to_tsvector('english', coalesce("pages"."keywords"::text, '')), 'B') || setweight(to_tsvector('english', coalesce("pages"."body"::text, '')), 'C')))
+CREATE INDEX "ts_vector_index_on_pages" ON "pages" USING gin (
+  setweight(to_tsvector('english', coalesce("pages"."name"::text, '')), 'A') || 
+  setweight(to_tsvector('english', coalesce("pages"."keywords"::text, '')), 'B') || 
+  setweight(to_tsvector('english', coalesce("pages"."body"::text, '')), 'C')
+)
 ```
 
 
