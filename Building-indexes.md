@@ -20,6 +20,33 @@ or (for trigram only) (Trigram seems to underperform the other types).
 CREATE INDEX my_cool_index ON my_cool_table USING gist (([expression]) gist_trgm_ops);
 ```
 
+#### Searching against multiple columns and/or weighted columns
+
+If you are using multiple columns and/or weighted columns then you want to grab the **whole** expression; that is, you should have one index, not one index per column.  You also want to include the `setweight` function as part of the index if you are utilizing weighted columns. For example, if you have a `Page` model with the following configuration:
+
+```ruby
+pg_search_scope :search_full_text,
+                :against => {
+                  name: "A",
+                  keywords: "B",
+                  body: "C"
+                },
+                :using => {
+                  :tsearch => {
+                    :prefix => true,
+                    :any_word => true,
+                    :dictionary => "english",
+                  }
+                }
+```
+
+then your index will end up being something like this:
+
+```sql
+CREATE INDEX "ts_vector_index_on_pages" ON "pages" USING gin ((setweight(to_tsvector('english', coalesce("pages"."name"::text, '')), 'A') || setweight(to_tsvector('english', coalesce("pages"."keywords"::text, '')), 'B') || setweight(to_tsvector('english', coalesce("pages"."body"::text, '')), 'C')))
+```
+
+
 For apps using `multisearchable` and a `pg_search_documents` table, the index migration would look something like this:
 
 ```ruby
